@@ -25,8 +25,15 @@ Inputs this script adds (all E unless graded):
     Installed as balance.py installs the AM20T: dry x 1.25. Continuous 75%
     (120 hp), critical altitudes 8,000 / 16,000 ft: our assumptions, as for
     the AM20T. The radiator, coolant run and constant-speed propeller are
-    kept at the AM20T's booking (no credit for the smaller heat load or a
-    lighter propeller; see SMALL_RAD below for that sensitivity).
+    kept at the AM20T's booking in the headline rows (no credit for the
+    smaller heat load or a lighter propeller). SMALL_RAD is MANUFACTURING's
+    lighter booking (review of PR #24, AER-6914), run as a sensitivity in
+    section 4: cooling scaled to 160/260 of the heat load (radiator core wet
+    20 -> 13 lb, jacket coolant and header tank 8 -> 6 lb, routed run
+    28.7 / 45.0 -> 21 / 33 lb at the same coolant velocity), and a 2-blade
+    constant-speed composite with spinner at 40 / 45 lb in place of the
+    3-blade set's 54.2 / 61.3 lb (MANUFACTURING's estimate, no vendor sheet:
+    the soft figure).
     The rest of Aeromomentum's line (the site's engine menu, 2026-11-29):
     AM13, AM15 and AM20, whose pages mention no turbocharger (the AM20 page
     lists 140 hp at 5,800 rpm and 200 lb). So the AM15T is the only lighter
@@ -50,10 +57,14 @@ Inputs this script adds (all E unless graded):
     FS 190, 270 lb ahead of it, 0.8 lb per inch, the aft limit moving forward
     with the neutral-point loss, NP_PER_IN at 1.2), but on B's airplane.
   Gross weight above 2,700 lb: MANUFACTURING's structure growth for
-    2,400 -> 2,700 lb (+30 light / +85 heavy) taken as linear in gross beyond
-    it (0.10 / 0.28 lb per lb), and the wing and tail grown with gross to
-    hold the stall speed (balance.model_for does this). Raymer's exponents are
-    below 1, so linear is the heavier side at fixed area.
+    2,400 -> 2,700 lb (+30 light / +85 heavy) split, on MANUFACTURING's
+    review (AER-6914), into the 90 gal tankage step (+10 / +20 lb), which
+    does not grow because the fuel stays at 90 gal, and a rate for the rest
+    (20 / 65 lb per 300 lb of gross) taken as linear beyond 2,700 lb. The
+    wing and tail grow with gross to hold the stall speed (balance.model_for
+    does this). With the area growing, wing weight goes roughly as
+    S^0.76 W^0.49, about W^1.25 (Raymer), so linear is slightly light; over
+    2,700-3,000 lb that is a few lb (MANUFACTURING's check).
 """
 import copy
 import math
@@ -72,13 +83,30 @@ AM15T_ENGINE = 215.0 * 1.25
 RETRACT = {"low": 25.0, "high": 50.0}
 GEAR_DQ = 0.6
 MONO = {"light": -70.0, "heavy": -30.0}
-GROWTH_PER_LB = {e: MFG0[e]["growth_2700"] / 300.0 for e in MFG0}
+TANK_STEP = {"light": 10.0, "heavy": 20.0}
+GROWTH_PER_LB = {e: (MFG0[e]["growth_2700"] - TANK_STEP[e]) / 300.0 for e in MFG0}
+SMALL_RAD = {"core": 13.0, "eng": 6.0, "lines": {"light": 21.0, "heavy": 33.0}}
+SMALL_PROP = {"light": 40.0, "heavy": 45.0}
+B0 = {k: copy.deepcopy(getattr(b, k)) for k in
+      ("AM20T_RAD_CORE", "AM20T_RAD_ENG", "NOSE_LINES", "PROP_CS")}
 
 
 def reset():
     b.MFG.clear()
     b.MFG.update(copy.deepcopy(MFG0))
     b.AM20T_ENGINE = AM20T_ENGINE0
+    for k, v in B0.items():
+        setattr(b, k, copy.deepcopy(v))
+
+
+def am15t(cooling=False, prop=False):
+    b.AM20T_ENGINE = AM15T_ENGINE
+    if cooling:
+        b.AM20T_RAD_CORE = SMALL_RAD["core"]
+        b.AM20T_RAD_ENG = SMALL_RAD["eng"]
+        b.NOSE_LINES = dict(SMALL_RAD["lines"])
+    if prop:
+        b.PROP_CS = dict(SMALL_PROP)
 
 
 def route_a():
@@ -94,7 +122,7 @@ def add_item(name, w, fs, ends=("light", "heavy")):
 
 def gross_growth(gross):
     for end in b.MFG:
-        b.MFG[end]["growth_2700"] = GROWTH_PER_LB[end] * (gross - 2400.0)
+        b.MFG[end]["growth_2700"] = TANK_STEP[end] + GROWTH_PER_LB[end] * (gross - 2400.0)
 
 
 def option_b(gross=2700.0, fuel=90.0):
@@ -227,8 +255,8 @@ def main():
     # ------------------------------------------------- 2. lighter configuration
     p("## 2. The lightest configuration on the AM20T, at 2,700 lb\n")
     p("Everything above that does not need STRUCTURES or cost the four seats, together: fixed gear (retraction 50 lb out, the kind end), option B plus the stretch, rear seats kept. Then the monocoque on top, which does need STRUCTURES.\n")
-    p("| Package | Route | Stretch, in | Lead, lb | Empty, heavy end, lb | Useful load, light / heavy, lb | Heavy end against 1,000 lb | KTAS | Range, nm |")
-    p("|---|---|---|---|---|---|---|---|---|")
+    p("| Package | Route | Stretch, in | Lead, lb | Empty, heavy end, lb | Useful load, light / heavy, lb | Heavy end against 1,000 lb | Most-forward CG, heavy end, FS (fwd limit 216.2) | KTAS | Range, nm |")
+    p("|---|---|---|---|---|---|---|---|---|---|")
     pkg = {}
     for mono in (False, True):
         for route in ("B", "A"):
@@ -244,16 +272,17 @@ def main():
                 if mono:
                     add_item("monocoque", MONO, 210.0)
                 res[end] = b_with_stretch(end)
-            dx, lead, ew, *_ = res["heavy"]
+            dx, lead, ew, aft, fwd, lim = res["heavy"]
+            fflag = " **ahead of the limit**" if fwd < b.CG_FWD - 0.05 else ""
             k0, k1, r0, r1 = perf_band(2700.0, ew, extra_dq=GEAR_DQ, stretch_in=dx)
             label = "fixed gear + B + stretch" + (" + monocoque" if mono else "")
             pkg[(mono, route)] = 2700.0 - ew
-            p(f"| {label} | {route} | {dx} | {lead:.0f} | {ew:,.0f} | {2700 - res['light'][2]:,.0f} / {2700 - ew:,.0f} | {short(2700 - ew)} | {fmt_span(k0, k1)} | {fmt_span(r0, r1)} |")
+            p(f"| {label} | {route} | {dx} | {lead:.0f} | {ew:,.0f} | {2700 - res['light'][2]:,.0f} / {2700 - ew:,.0f} | {short(2700 - ew)} | {fwd:.1f}{fflag} | {fmt_span(k0, k1)} | {fmt_span(r0, r1)} |")
     p("")
 
     # ------------------------------------------------------- 3. gross weight
     p("## 3. The gross weight that closes the heavy end\n")
-    p("Option B as merged (AM20T, retractable gear, cage), 90 gal. Structure grows linearly in gross past 2,700 lb at MANUFACTURING's 2,400-2,700 rate; the wing and tail grow with gross to hold the stall speed.\n")
+    p("Option B as merged (AM20T, retractable gear, cage), 90 gal. Structure grows linearly in gross past 2,700 lb at MANUFACTURING's 2,400-2,700 rate less the 90 gal tankage step; the wing and tail grow with gross to hold the stall speed.\n")
     p("| Gross, lb | Route | Over the 2,400 lb tested gross | Wing area, ft2 | Empty, heavy end, lb | Lead, lb | Useful load, light / heavy, lb | Heavy end against 1,000 lb | KTAS | Range, nm | Flaps-down stall, KCAS (CLmax 1.6) |")
     p("|---|---|---|---|---|---|---|---|---|---|---|")
     close = {}
@@ -311,24 +340,33 @@ def main():
       f"{stall_kcas(2400.0, 113.0):.0f} KCAS on the same CLmax 1.6; holding it is what grows the wing with gross.\n")
 
     # --------------------------------------------------- 4. AM15T speed check
-    p("## 4. The AM15T against the speed floor\n")
-    p("| Gross, fuel | Route | Useful load, heavy end, lb | KTAS, brochure basis, 8k / 16k | KTAS, measured basis, 8k / 16k | Range, nm, span |")
-    p("|---|---|---|---|---|---|")
-    for route in ("B",):
-        reset()
-        b.AM20T_ENGINE = AM15T_ENGINE
-        r = option_b()
-        ew = r["heavy"][1]
-        cells = []
-        rngs = []
-        for k in (1.35, 1.55):
-            ks = []
-            for crit in (8000.0, 16000.0):
-                c = perf_case(2700.0, ew, 90.0, k, crit, hp=160.0)
-                ks.append(c["ktas"])
-                rngs.append(c["range"])
-            cells.append(f"{ks[0]:.0f} / {ks[1]:.0f}")
-        p(f"| 2,700 lb, 90 gal | {route} | {2700 - ew:,.0f} | {cells[0]} | {cells[1]} | {min(rngs):,.0f}-{max(rngs):,.0f} |")
+    p("## 4. The AM15T: useful load against the speed floor\n")
+    p("Heavy end, 2,700 lb, 90 gal, option B with the residual lead re-solved. 'As in the PR' keeps the AM20T's cooling and 3-blade propeller; the two lighter bookings are MANUFACTURING's (AER-6914, script header). KTAS by drag basis at the 8,000 / 16,000 ft critical altitudes.\n")
+    p("| Booking | Route | Lead, lb | Useful load, lb | B plus short stretch: stretch, in / useful load, lb / most-forward CG, FS (fwd limit 216.2) | KTAS, brochure basis, 8k / 16k | KTAS, measured basis, 8k / 16k | Range, nm |")
+    p("|---|---|---|---|---|---|---|---|")
+    for label, cool, prop in (("As in the PR", False, False), ("Cooling scaled", True, False),
+                              ("Cooling scaled and 2-blade CS", True, True)):
+        for route in ("B", "A"):
+            if route == "A" and label == "Cooling scaled":
+                continue
+            reset()
+            if route == "A":
+                route_a()
+            am15t(cool, prop)
+            r = option_b()["heavy"]
+            ew = r[1]
+            dx, lead2, ew2, aft, fwd, lim = b_with_stretch("heavy")
+            fflag = " **ahead**" if fwd < b.CG_FWD - 0.05 else ""
+            cells, rngs = [], []
+            for k in (1.35, 1.55):
+                ks = []
+                for crit in (8000.0, 16000.0):
+                    c = perf_case(2700.0, ew, 90.0, k, crit, hp=160.0)
+                    ks.append(c["ktas"])
+                    rngs.append(c["range"])
+                cells.append(f"{ks[0]:.0f} / {ks[1]:.0f}")
+            p(f"| {label} | {route} | {r[6]:.0f} | {2700 - ew:,.0f} | {dx} / {2700 - ew2:,.0f} / {fwd:.1f}{fflag} | {cells[0]} | {cells[1]} | {min(rngs):,.0f}-{max(rngs):,.0f} |")
+    p("")
     reset()
     print("\n".join(out))
 
