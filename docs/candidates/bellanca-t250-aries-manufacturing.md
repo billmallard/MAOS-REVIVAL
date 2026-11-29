@@ -30,6 +30,7 @@ shop, holder or museum has been contacted. Script:
 | Builder hours, first-time builder | 3,750-10,500 (E) | 5,250-15,000 (E) |
 | Empty weight | 1,780-2,000 lb before engine credit; 1,690-1,940 lb with it (stage 4), plus 7-14 lb for 90 gal | same |
 | Skill floor | Medium: Van's-level riveting, countersinking or dimpling to laminar-wing quality, tank sealing | Medium-high: fitting and final-drilling without matched holes |
+| Fuel-tank route | 90 gal integral wet wing in the spar box, sealed with polysulfide; the tank is wing structure and is tested only once the wing is built. Welded 5052 tanks are the lower-skill option at +30-45 lb (E) (section 4) | same |
 
 **What the hours cover, and for whom.** They are the builder's own hours, from
 opening the kit (or, one-off, ordering the first cut parts) to first flight. They
@@ -189,6 +190,58 @@ of take-off power, and 91.8-94.1 gal at full continuous (AER-3867), against 76 g
 - **What we can't see.** We don't know where the original tank bay ends or what
   sits outboard of it. Without a drawing, the 0.7-1.2 ft is an envelope, not a
   tank design.
+
+**The tank route (AER-6945, 2026-11-29).** The Aries is the lead candidate
+(AER-6906), and its range target rests on these 90 gal. So the tank gets its own
+line here instead of being folded into the wing.
+
+- **Route: integral metal wet wing.** The spar webs, the tank-end ribs and the
+  wing skins form the tank. Every seam and fastener in the bay is sealed with
+  AMS-S-8802 class B polysulfide, for example PR-1422. Use B-2 (2 h work life) for
+  the rib and skin sessions, and B-1/2 for fillets and fixes (PPG data sheet). The
+  kit parts are the same cut and formed 2024-T3 as the rest of the wing. The bay
+  adds only the tank-end ribs, baffles, access-panel doublers and fittings that
+  section 1 counts under "Fuel system" (25-40 parts). It is the lightest route.
+  Its base weight is already in the stage 4 empty weight, and the 90 gal adds
+  7-14 lb (above).
+- **Skill floor.** Sealing is the one tank skill the builder must own. It is a
+  Van's-kit skill, so it does not move the plan's Medium floor. But a leak found
+  after closing is a structural repair: open the bay, strip it and reseal. Never
+  use a slosh coating as the seal. Slosh coating is a documented failure mode:
+  FAA SAIB CE-09-23 (2009) reports coating peeling off and blocking fuel outlets.
+- **Hours and calendar.** The labour is inside the wing hours above; it is not
+  broken out. Sealing also costs calendar time. The sealant is tack-free in
+  under 20 h and reaches 35 Shore A at 48 h (B-2, PPG data sheet at 77 F). It
+  holds real pressure only after a week or more. Each find-and-fix loop repeats
+  that wait, so we count 2-4 weeks of tank calendar per wing (E).
+- **Test basis.** The builder's leak check is about 1 psi with a balloon on the
+  vent (Van's practice). That checks for leaks; it does not prove the structure.
+  As a ruler, the old certification rule (14 CFR 23.965, pre-Amendment 23-64)
+  tests an integral tank at the limit-acceleration fuel pressure together with
+  the critical limit structural loads. It adds a 25 h vibration test where the
+  sealing method is unproven. An integral tank can only be tested after its wing
+  is built, so a failed test lands late in the build. Whether any of this is
+  required for an amateur-built Aries is not our ruling.
+- **Fuel compatibility.** This is a metal tank, so the resin coupon issue of a
+  composite wet wing does not apply. The sealant's data sheet must cover every
+  fuel the airplane will burn (100LL, and any unleaded or E10 fuel). We have not
+  checked that. Which fuels the airplane must burn is not our ruling.
+- **The lower-skill option: discrete welded tanks.** Two 5052-H32 tanks, 0.040
+  in, TIG-welded to a drawing by a welding shop, strapped into the same bay.
+  Aircraft Spruce sells stock homebuilt tanks at $819-2,067 with 2-3 weeks lead
+  time, but none fits this bay. An EAA builder article puts a custom tank at about
+  8 h of shop time at about $90/h (both read 2026-11-22). The sheet works out
+  at about 33 ft2 and 19 lb per wing tank. That is a 23-29 x 7.2 in box, 4.6-5.9
+  ft long, with two baffles (E; 0.56 lb per ft2). With straps and fittings, and
+  less the sealant it saves, that is **+30-45 lb empty (E)**. The tank also sits
+  inside the spar box with clearance, so the bay grows by about 10% (E). In
+  return, each tank is pressure-tested on the bench before it goes in, a leak is
+  a tank swap, and sealing leaves the critical path. The Aries' 136-453 lb margin
+  over 1,000 lb useful (AERO, AER-6906) can carry that weight. **The plan stays
+  integral**, because weight is the currency and sealing is learnable. The welded
+  tank is the one-off builder's choice if they would rather buy a tested part
+  than learn to seal. Neither tank has been designed. The bay structure and the
+  tank loads are STRUCTURES work, and STRUCTURES is paused.
 
 ## 5. Is the structure load-bearing work we can't do?
 
