@@ -108,7 +108,8 @@ nearest candidate is the Aries, already rank 1: 1,136-1,453 lb useful at its
 3,150 lb TCDS gross on MANUFACTURING's rebuilt empty weight, with range as its
 miss. Details are in the
 [Prescott dossier](candidates/prescott-pusher.md#the-heavy-end-does-it-close-aer-6906).
-**No ranking changes.**
+**No ranking changes.** **Bill accepted the finding (2026-11-29, AER-6906): the Aries is the lead.** The
+Prescott stays on the shortlist as record, and its nose-bay work is parked.
 
 ## Bill's pick (2026-10-25)
 
