@@ -289,11 +289,11 @@ floor is the fallback if the duct disappoints. It is not the configuration.
 **Where the added fuel goes, and the CG.** TCDS A11SW (T) puts the two wing
 tanks at +117, 17 in aft of the leading edge, or 26% of the 65 in chord. It
 puts the gross-weight CG band at +118.5 to +121.8 (28-34% of chord). Total
-capacity is 80 gal (76 usable). At MANUFACTURING's 7.6-9.8 gal per foot of
-spar box, the original tank is about 4.1-5.3 ft of bay per side. Each wing has
+capacity is 80 gal (76 usable). At 5.4-9.8 gal per foot (MANUFACTURING,
+AER-3868 and AER-7441), the original tank is about 4-7 ft of bay per side. Each wing has
 about 13.7 ft of span outboard of the fuselage. The mains retract into the
 fuselage, under the rear seat, not into the wing. So +9.5 gal per side is
-about 1.0-1.25 ft more bay outboard of the original tank-end rib. The wing
+about 1.0-1.8 ft more bay outboard of the original tank-end rib. The wing
 has room for it. What sits there today is unknown, because no drawing has
 been found. The CG
 effect is small because the fuel sits just ahead of the CG band. At gross, 114
@@ -305,13 +305,19 @@ check for the rebuilt airframe, not something this study can show. The AM20T's
 lighter nose (about -64 lb installed, the stage 3 engine fit) moves the CG aft.
 The added fuel moves it forward and partly offsets that.
 
-**A discrepancy for MANUFACTURING.** Its tank volume assumes a spar box from
-15-20% to 55-60% chord. The centroid of that box is about +122 to +125, aft of
-the TCDS tank arm of +117. A centroid at 26% chord suggests the original
-tanks reach further forward than that box, perhaps into the leading edge. If
-so, the volume per foot is higher than 7.6-9.8 gal, and the extension is
-shorter. If the added bay sits at +124 instead of +117, the CG shifts above
-fall to 0.8-1.8 in. Neither case changes the range result.
+**The tank arm, and what it does to the bay length (MANUFACTURING's review,
+AER-7441).** MANUFACTURING's tank volume assumed a spar box from 15-20% to
+55-60% chord, whose centroid is about +123 to +126, aft of the TCDS tank arm
+of +117. A tank centred at 26% chord has to sit forward overall: if it reaches
+the leading edge it stops at about 44% chord. Its section areas
+(`docs/manufacturing/aries_tank_section.py`, NACA 64-series form at 12%)
+give 5.4-7.0 gal per foot for such a tank, **less** than the 6.9-9.9 of the
+box, so an extension of the same section is **longer**: 1.4-1.8 ft per wing
+against 1.0-1.25. The arm fits a leading-edge tank ahead of a main spar at
+about 40-45% chord; that is an inference from one number, not a drawing. The
+CG shifts above, at +117, are therefore the likelier figures. If the added bay
+sat at +124 instead, the shifts would fall to 0.8-1.8 in. Neither case changes
+the range result.
 
 **What it does not show.** No tank structure, slosh, vent or unusable-fuel
 design. No structural check of the longer tank bay. STRUCTURES is paused. The

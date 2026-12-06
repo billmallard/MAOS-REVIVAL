@@ -263,7 +263,7 @@ of take-off power, and 91.8-94.1 gal at full continuous (AER-3867), against 76 g
   power in every corner but the worst (poor radiator duct and propeller
   efficiency 0.75). For a 45 min reserve at full continuous power on a good
   duct, it takes 94.2 gal on the 8,000 ft engine case, so AERO's closing
-  configuration is **95 gal usable**: +19 gal, about 1.0-1.25 ft more bay per
+  configuration is **95 gal usable**: +19 gal, about 1.0-1.8 ft more bay per
   wing, 9.5-19 lb. 90 gal makes it with the reserve at 178-193 KTAS
   (`docs/studies/aries/README.md`, section 6). AERO's question for this
   plan: TCDS A11SW puts the tanks at +117, 26% of the 65 in chord, which is
