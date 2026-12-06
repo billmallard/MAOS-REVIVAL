@@ -25,5 +25,13 @@ alongside for comparison.
     python3 build_plans.py          # print the tables
     python3 build_plans.py --json   # rewrite build_plans.json
 
+`aries_gear.py` prices the Aries retract gear as re-derived structure
+(AER-7442): engineering hours by task, test rigs, test shipsets, job-shop set-up
+and the per-kit parts, with dated public prices in its comments.
+`aries_gear.json` is its `--json` output. `build_plans.py` imports its totals
+into the Aries tooling line and kit price.
+
+    python3 aries_gear.py --json   # rewrite aries_gear.json
+
 `price-check-2026-10-25.md` holds the dated public prices for tooling board,
 print bureaus and cutting services that the plans use.

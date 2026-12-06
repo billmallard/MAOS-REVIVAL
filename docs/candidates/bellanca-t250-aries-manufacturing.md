@@ -10,6 +10,8 @@ hours now say what work they cover and what builder they assume, and the kit-run
 crossover now counts mold life and the kit maker's learning curve. Revised
 2026-12-06 (AER-7441): the plan builds in 95 gal, AERO's range closure
 (AER-7433), and books the retract gear as re-derived structure (AER-6920).
+Revised 2026-12-06 (AER-7442): the retract gear is priced (section 6), and its
+one-time cost moves the tooling bill and the kit-run crossover.
 
 Everything here is our estimate (E) unless a source is named. No drawing of
 the Aries has been found: the TCDS (A11SW) gives no dimensions, and Jane's
@@ -26,13 +28,13 @@ shop, holder or museum has been contacted. Script:
 | Route | CNC-cut, matched-hole 2024-T3 kit; the design's flat and single-curve skins kept; composite cowl, duct and fairings; AM20T; 95 gal integral | the same files, cut by OSH Cut or a home router, holes final-drilled by hand |
 | Parts (excluding standard hardware) | 900-1,280, of which 460-690 unique | same |
 | Made from files or molds / bought | 780-1,100 / 120-190 | same |
-| Tooling | $50-185k (E) | builder's own tools, $20-34k (stage 4 home shop) |
-| Kit-run crossover | tooling under 10% of a $100-150k kit after 3-20 airframes at 80% learning, 4-20 at 90% (section 3) | not applicable |
+| Tooling | $239-944k (E): $50-185k for the airframe, $189-759k for re-deriving the retract gear (section 6) | builder's own tools, $20-34k (stage 4 home shop) |
+| Kit-run crossover | tooling under 10% of a $113-186k kit after 14-110 airframes at 80% learning, 13-99 at 90%; 3-20 and 4-20 without the gear (section 3) | not applicable |
 | Builder hours, at the pace of a maker's figure | 2,500-3,500 (E, stage 4) | 3,500-5,000 (E, stage 4) |
 | Builder hours, first-time builder | 3,750-10,500 (E) | 5,250-15,000 (E) |
 | Empty weight | 1,780-2,000 lb before engine credit; 1,690-1,940 lb with it (stage 4), plus 9.5-19 lb for 95 gal | same |
 | Skill floor | Medium: Van's-level riveting, countersinking or dimpling to laminar-wing quality, tank sealing | Medium-high: fitting and final-drilling without matched holes |
-| Retract gear | re-derived by the kit maker: engineering and a cycle-test rig as tooling, job-shop legs, trunnions and actuators per kit; not yet priced (section 1) | needs a published, tested gear design, which nobody has yet; re-deriving it is engineering work, not builder skill |
+| Retract gear | re-derived by the kit maker: 1,260-3,630 engineer hours, $189-759k one-time with the test rigs and test sets; $13-36k of job-shop and bought parts per kit (section 6) | not buildable until a tested gear design is published: drawings, rigging and test procedures, and test reports. Used Piper gear parts cost $10-16k a set, but adapting them still takes 500-1,400 engineer hours (section 6) |
 | Fuel-tank route | 95 gal integral wet wing in the spar box, sealed with polysulfide; the tank is wing structure and is tested only once the wing is built. Welded 5052 tanks are the lower-skill option at +30-45 lb (E) (section 4) | same |
 
 **What the hours cover, and for whom.** They are the builder's own hours, from
@@ -61,7 +63,10 @@ $41-155k, and that left out the CAD and CNC programs. Priced as separate lines
 here, the total is $50-185k and the crossover 4-19 airframes (revised in
 section 3 for mold life and learning, AER-5718). The Aries is still
 the cheapest design on the shortlist to tool, and the reason is unchanged: no
-compound curves and no stretch-forming.
+compound curves and no stretch-forming. That comparison leaves out the gear.
+The Aries' retract gear, priced in section 6, costs more to re-derive than the
+rest of its tooling, and the other plans have not yet booked their gear the
+same way.
 
 ## 1. Part count and the make/buy split
 
@@ -104,8 +109,8 @@ gear for a 3,150 lb retractable single, so the gear has moved off this list
 for the week of 2026-12-06). No supplier was found that sells retract systems
 for manned kits. The legs, trunnions, kinematics, actuation, locks and
 emergency extension are engineering hours plus job-shop parts, with a
-cycle-test rig. They are not a catalogue line. Hours and cost: not yet priced
-(MANUFACTURING). The part counts in section 1 still count the gear assembly;
+cycle-test rig. They are not a catalogue line. Hours and cost are priced in
+section 6 (AER-7442). The part counts in section 1 still count the gear assembly;
 its "bought" column now means made to drawing by a job shop.
 
 How the cost splits (MANUFACTURING, AER-7441). For a kit run, the
@@ -117,7 +122,8 @@ above. A one-off builder has no kit maker to do the re-derivation. They need
 a published, tested gear design, and none exists. Re-deriving a retract
 mechanism is design engineering and testing, not a builder skill. So until
 someone publishes one, the gear is what limits the one-off column. It is the
-largest open item in this plan.
+largest open item in this plan. Section 6 prices both halves and lists what
+would have to be published.
 
 **What never comes from a home shop:** gear legs, the engine mount, heat-treated
 fittings (the wing carry-through and the stabilator hinge and torque tube if
@@ -154,15 +160,16 @@ metal kit above does not depend on it.
 | Form blocks and dies, 150-250 unique formed parts | $22-100k | $150-400 per block or die (stage 4) |
 | Assembly jigs (wing, fuselage, tail) | $10-30k | E |
 | Molds: cowl, radiator duct, tips, fairings, 65-70 ft2 | $8-25k | $120-360 per ft2 of mold surface (stage 4). The HDU price check supports the $15-40 per ft2 plug-material line inside it |
-| **Total** | **$50-185k** | |
+| Retract gear re-derivation: engineering, cycle- and drop-test rigs, test shipsets, job-shop NRE | $189-759k | section 6 (AER-7442); `docs/manufacturing/aries_gear.py` |
+| **Total** | **$239-944k** | $50-185k without the gear |
 | Option: laminar skin molds, about 230 ft2 | $28-83k | same rate; one set serves both wings only if the wing is untwisted |
 
 **One-off builder against a kit run.** A one-off builder pays no kit tooling.
 They pay for their own tools (stage 4's home shop, $20-34k) and 600-1,200 more
 hours of cutting, deburring and drilling. That works only once someone has
 published the CAD files, and whether that is lawful is a rights question for
-Elon. A kit run spreads $50-185k across the airframes. At 10 kits it adds
-$5-19k to each.
+Elon. A kit run spreads $239-944k across the airframes. At 10 kits it adds
+$24-94k to each, of which the gear is $19-76k ($5-19k without it).
 
 **The crossover, with mold life and learning (AER-5718).** Two corrections to
 spreading tooling as tooling / N:
@@ -181,19 +188,33 @@ spreading tooling as tooling / N:
   read the $100-150k band as the price in a 10-kit run. Every amateur builds
   unit 1, so the builder's hours above do not change.
 
-| Run | Tooling per kit, before (tooling / N) | Tooling per kit, after (with mold re-pulls) | Kit price against a 10-kit run, 80% / 90% learning |
-|---|---|---|---|
-| 10 kits | $5.0-18.5k | $5.0-18.5k | x1.00 / x1.00 |
-| 25 kits | $2.0-7.4k | $2.0-7.4k | x0.91-0.94 / x0.95-0.97 |
-| 50 kits | $1.0-3.7k | $1.1-4.1k | x0.85-0.91 / x0.92-0.95 |
+| Run | Tooling per kit, without the gear (tooling / N) | Without the gear, with mold re-pulls | With the gear, with mold re-pulls | Kit price against a 10-kit run, 80% / 90% learning |
+|---|---|---|---|---|
+| 10 kits | $5.0-18.5k | $5.0-18.5k | $23.9-94.4k | x1.00 / x1.00 |
+| 25 kits | $2.0-7.4k | $2.0-7.4k | $9.6-37.8k | x0.91-0.94 / x0.95-0.97 |
+| 50 kits | $1.0-3.7k | $1.1-4.1k | $4.9-19.2k | x0.85-0.91 / x0.92-0.95 |
 
-Tooling falls under 10% of the kit price after **3-20 airframes at 80%
-learning and 4-20 at 90%**, against 4-19 before. Learning makes the change, not
-mold life. The Aries molds are only $8-25k of the bill. A second set first
-appears past 25-45 kits and adds $0.1-0.4k a kit at 50. A caution on the kit price: the $100-150k
-band is anchored on Van's RV-10 price, which comes from a run of thousands. A
-10-kit run would not get that labour rate, so the band is optimistic for a small
-run.
+The kit-price factors apply to the $100-150k band. The gear's $13-36k of
+job-shop and bought parts per kit (section 6) is added flat on top, because
+the band is anchored on a fixed-gear RV-10. Those parts are bought at a 10-kit
+batch price and are not put on the learning curve (E).
+
+Without the gear, tooling falls under 10% of the kit price after **3-20
+airframes at 80% learning and 4-20 at 90%**, against 4-19 before AER-5718.
+Learning made that change, not mold life. The Aries molds are only $8-25k of the
+bill. A second set first appears past 25-45 kits and adds $0.1-0.4k a kit at 50.
+
+**With the gear (AER-7442), the crossover moves to 14-110 airframes at 80%
+learning and 13-99 at 90%** (13-84 on tooling / N). The kit price rises to
+$113-186k, but the one-time bill rises about fivefold. The gear's one-time
+cost is larger than the rest of the tooling at both ends of the band. A run of
+10 kits pays $19-76k a kit for the gear alone, and the high end of the band
+needs a run of about 100 kits. Section 6 names what would bring it down: the original gear drawings, or a gear
+design paid for once and published.
+
+A caution on the kit price: the $100-150k band is anchored on Van's RV-10 price,
+which comes from a run of thousands. A 10-kit run would not get that labour
+rate, so the band is optimistic for a small run.
 
 ## 4. The 95 gallons
 
@@ -335,11 +356,211 @@ line here instead of being folded into the wing.
   laminate schedule is a STRUCTURES job.
 - **A higher MTOW** for 1,000 lb of payload over 1,000 nm (+160 to +280 lb,
   AER-3867) is a structural re-substantiation. It is not in this plan.
+- **The retract gear:** yes. The legs, trunnions and their attach fittings
+  carry the landing loads into the wing and fuselage. Section 6 prices the hours, but the
+  ground loads and the airframe side of the fittings are STRUCTURES work, and
+  STRUCTURES is paused.
+
+## 6. The retract gear, priced (AER-7442)
+
+**Scope and basis.** This section prices re-deriving the Aries' retractable
+tricycle gear: the legs, trunnions, retraction kinematics, actuation, up- and
+down-locks, emergency extension and doors. It splits the cost into a one-time
+bill for the kit maker and a per-kit cost. Every number is our estimate (E)
+unless a source is named, and public pages were read on 2026-12-06. Nobody was
+contacted. The gear's **mass is not re-booked**: the Aries was built as a
+retract, so the gear is already in the factory empty weight. Script:
+`docs/manufacturing/aries_gear.py`; `build_plans.py` takes its totals into
+section 3.
+
+**No instant quote was run, and this is why.** An instant quote needs a CAD
+file, and no gear part has one yet. Drawing the parts is the engineering
+priced below. Xometry's "Get an Instant Quote" button also leads to a login
+page, so even a stand-in part would need an account. We have not opened one.
+Machining is therefore costed as hours times a published 2026 rate band:
+3-axis $35-80/h, 4-axis $60-125/h, lathe $35-85/h (jiga.io, "Custom CNC
+machining costs 2026", 2026-06-05). It is cross-checked against dated listings
+for used certified gear parts. Running real quotes needs the drawings first,
+then an account (Bill's go-ahead).
+
+### 6.1 One-time: engineering
+
+**Rate: $120-165 an hour, loaded (E).** Two bases agree. BLS gives a median
+aerospace-engineer wage of $134,960, or $64.89 an hour, in May 2025. Times
+1.85-2.5 for overhead, benefits and profit (E), that is $120-162. Gudmundsson's
+GA cost model uses $92 an hour in 2012 dollars, about $129 today at a CPI
+factor of 1.4 (E).
+
+**Hours: 1,260-3,630 (E, built up by task).** The low end assumes the gear
+geometry comes from the original drawings or a measured airframe, so the
+kinematics are copied and re-substantiated. The high end assumes they are
+re-derived from photographs and published dimensions. The shock struts are
+designed in both cases, not adapted.
+
+| Task | Hours (E) |
+|---|---|
+| Requirements and ground loads: load cases, gear geometry against the airframe (track, tip-back, turnover), retracted envelope in the fuselage under the rear seat, and the nose bay | 80-200 |
+| Retraction kinematics: main and nose linkages, over-centre locks, clearances, mechanism CAD | 120-300 |
+| Legs: two main and one nose shock strut (oleo or trailing link), sized and detailed | 150-400 |
+| Trunnions, attach fittings and their stress (with STRUCTURES for the airframe side) | 120-300 |
+| Actuation: bought hydraulic power pack, cylinders, plumbing, electrical | 80-200 |
+| Up- and down-locks, position indication, squat switch, gear warning | 80-200 |
+| Emergency extension: free-fall with assist, or hand pump | 60-150 |
+| Gear doors and their linkages | 60-160 |
+| Drawings: about 25-35 unique parts at 4-8 h each, with materials, heat-treat and NDT callouts | 120-280 |
+| Kit manual section: installation, rigging, adjustment, ground-test procedure | 80-200 |
+| Test programme: rig design, test plan, running the cycle and drop tests, report | 150-400 |
+| Subtotal | 1,100-2,790 |
+| Rework after the first rig results, +15-30% | |
+| **Total** | **1,260-3,630** |
+
+That is **$151-599k of engineering**. As an upper bracket, Gudmundsson's GA
+engineering-hours relation gives 46,200-53,400 hours for the whole Aries
+airframe as a clean-sheet certificated programme. Our inputs are 1,000-1,200
+lb of structure, 200 KTAS and 10 aircraft (E). The gear's share of that by
+weight (about 230 lb, Torenbeek, AER-6920) is about 10,200-10,600 hours. A
+re-derivation from a flying configuration, with no certification, should sit
+well under that, and the build-up lands at 12-36% of it. The relation bounds
+the build-up. It does not confirm it.
+
+### 6.2 One-time: test rigs, test sets and job-shop set-up
+
+| Line | Cost (E) |
+|---|---|
+| Cycle-test rig: frame at the real attach geometry, power, airload springs or cylinders, cycle counter and lock-state logging | $8-25k |
+| Drop-test rig: guided carriage, drop weight to the main-gear static load, 15.5 in drop height, load cell and accelerometer logging | $12-35k |
+| Job-shop NRE: CAM programs, fixtures and weld jigs for 25-35 unique parts at $200-800 each | $5-28k |
+| Test shipsets consumed: one, or two if the first fails, at the per-kit cost below | $13-72k |
+
+**Why a drop rig as well as a cycle rig.** The issue asked for a cycle-test
+rig. A re-derived shock strut also has to be shown to absorb a landing, and
+that is a drop test. As a ruler, the old certification rule drops the gear
+from h = 3.6 (W/S)^0.5 inches, at least 9.2 and at most 18.7 (14 CFR
+23.725(a), 1-1-10 edition). At 3,150 lb on 170 ft2 that is 15.5 in. The
+retraction mechanism is proved by operation tests (23.729). Whether any of
+this is required for an amateur-built Aries is not our ruling. These are the
+tests a kit maker would want before selling the gear.
+
+**The one-time total is $189-759k**: engineering plus the lines above. It goes
+into section 3's tooling and moves the crossover to 14-110 airframes.
+
+### 6.3 Per kit: job-shop and bought parts
+
+Batch of 10, with the set-up costs paid once above. Hydraulic actuation is
+chosen because the power pack is a bought part with a public price. An
+electric gear was not priced.
+
+| Part | Qty | Each | Basis |
+|---|---|---|---|
+| Main trunnions, 4130 or 7075 billet, 4-axis | 2 | $450-1,600 | 4-8 h at $60-125/h, billet $80-250, heat-treat and NDT share $100-300 (E) |
+| Nose trunnion and steering fitting | 1 | $350-1,200 | as above, smaller (E) |
+| Other machined fittings: axles, pivots, bushings, lock hooks, bellcranks, actuator ends | 5-9 | $120-500 | 1-3 h at $35-85/h, material, anodise or plate (E). Section 1 counts 8-12 machined gear parts |
+| Main shock struts, made to drawing | 2 | $1,500-4,000 | 10-25 h of machining, seals, chrome or heat-treat (E). Used Piper Arrow mains list at $2,000 each and Malibu mains at $3,500 each ([Barnstormers](https://www.barnstormers.com/category-21287-Piper-Parts--Landing-Gear.html), posted 2026-11-25) |
+| Nose shock strut, made to drawing | 1 | $1,200-3,500 | E. A used PA-28R nose strut lists at $1,595 (posted 2026-11-09) and a PA-32R at $1,995 (posted 2026-11-18), same page |
+| Welded links: drag and side braces, torque links, retract links, 4130, normalised | 6-10 | $150-450 | 2-4 h of TIG at about $90/h plus tube (EAA builder article, read 2026-11-22) |
+| Hydraulic power pack, bought new | 1 | $3,685-3,800 | Prestolite HYC5005 $3,685 (Piper; backordered); HYC5006 and HYC5001 $3,795 and $3,800 (Cessna 210; out of stock) ([Aircraft Spruce](https://www.aircraftspruce.com/catalog/appages/prestolite-hydraulic-powerpack.php)) |
+| Actuating cylinders, made to drawing or industrial | 3 | $400-1,500 | E. An exchange Piper PA-34 gear cylinder lists at CAD 5,383 ([Aircraft Spruce Canada](https://www.aircraftspruce.ca/catalog/lgpages/piper-actuator-558-010.php)), so certified-fleet cylinders are not the low end |
+| Locks, position switches, squat switch, warning | 1 set | $400-1,500 | E; not price-checked |
+| Emergency extension: free-fall valve and assist springs, or hand pump | 1 set | $300-1,200 | E; not price-checked |
+| **Total per kit** | | **$13-36k** | |
+
+Wheels and brakes stay on the bought list (section 1), so they are not in
+this total. The used listings are a floor check, not a route for a kit run.
+A part made new to drawing in a batch of 10 should not cost less than a used
+certified part of the same job, and the low ends above sit near that floor.
+
+### 6.4 Does anyone sell a retract system for a manned kit? Re-checked
+
+AER-6920 said no, on one search on 2026-11-29. Two more searches and the
+vendor pages on 2026-12-06 leave the answer unchanged for a new, standalone
+system at 3,150 lb. What turned up:
+
+- **Marc Ingegno** (Italy) makes gear, wheels and brakes for light and
+  ultralight aircraft, and "out of series" designs for customers. Its home page
+  says it makes "mechanical parts for UAVs with MTOW up to 2000 kg". Its
+  main-gear catalogue lists 11 items, all for named airframes (Asso X-Ray,
+  Sky Ranger, Zenair 701, Kitfox and others), with no retractable unit, rating
+  or price shown. A search summary credits it with retractable UAV gear. Its
+  own pages do not say so, so we do not count it.
+- **Aero Telemetry** sells hydraulic UAV gear for "Unmanned Air Vehicles up to
+  2200 lbs (1000Kg)", 30 lb a main leg and 30 lb for the nose, with 2,000 psi
+  actuators. It is unmanned only, and the price is on request. (AER-6920 read a
+  different Aero Telemetry page: about 3,000 lb, 20 lb a main, 1,000 psi.)
+- **ASTM work item WK98338**, "New Specification for Light Sport Category
+  Aircraft Retractable Landing Gear Systems", appeared in the search results.
+  Its page returned 403, so we know only the title. A standard in work is a
+  sign that a supplier market may form for light-sport retracts. It is not a
+  product, and it would not reach 3,150 lb.
+- **Kit-specific retracts** still come inside their own kits. The Sonex
+  SubSonex kit includes pneumatic retractable gear (Sonex page, read
+  2026-12-06); the Velocity RG is another (Wikipedia).
+- **Used certified retract parts are sold openly.** Barnstormers listed Piper
+  Arrow and Malibu main gears, PA-28R and PA-32R nose struts and a Piper main
+  trunnion in November 2026, at $1,595-3,500 a part (the trunnion at $2,698; the rest in the table above). That is a
+  real market, but for used parts sized to other airplanes, not a system for a
+  kit.
+
+So the claim stands, with a sharper wording. Nobody we found sells a new
+retract system for a manned kit of this weight. The nearest new hardware is
+UAV gear of up to 2,200 lb, and the nearest manned hardware is used
+certified-fleet parts.
+
+### 6.5 The donor route: used certified gear
+
+A builder can reuse gear whose design someone else has already paid for. At
+quantity 1 that is usually the cheapest way to get a fatigue-critical part.
+Used Piper parts cost about **$10-16k a set (E)**: two mains at $2,000-3,500
+each, a nose strut at $1,595-1,995, $1,000-3,000 of inspection, NDT and
+overhaul (E), and a new power pack at $3,685-3,800. The engineering does not go
+away. The strut and actuator design drops out, but the loads, the kinematics
+in the Aries' fuselage bay under the rear seat, the attach fittings, the locks, the
+emergency extension and the tests stay: **500-1,400 hours, $60-231k (E)**. A
+donor's rated gross weight and wheel well must also suit a 3,150 lb Aries.
+The Arrow is a lighter airplane than the Aries, and the PA-32R and Malibu are
+heavier (we have not re-read their TCDS for this). Supply is used parts, so
+this suits a one-off or a few kits, not a 50-kit run. Whether used certified
+parts suit an amateur-built airplane is not our ruling.
+
+### 6.6 The one-off builder: what has to be published first
+
+The one-off column is not buildable until someone pays the one-time
+engineering and publishes the result. A single builder carrying $151-599k of
+engineering is not a realistic plan. To make the gear buildable from files, it
+needs:
+
+1. **A drawing set for every gear part.** Legs, trunnions, links, locks,
+   emergency extension and doors, with materials, heat-treat, plating and NDT
+   callouts. A STEP file for each machined part, so it can be uploaded to an
+   instant-quote service.
+2. **The installation drawings.** Where the gear attaches to the wing and
+   fuselage, the bay under the rear seat that the mains retract into, and the reinforcement there. These are STRUCTURES drawings,
+   and they depend on the airframe drawings (Elon's rights route) or a measured
+   airframe.
+3. **A bought-parts list with part numbers.** Power pack, cylinders, switches,
+   squat switch, warning, wheels and brakes.
+4. **Rigging and ground-test procedures with pass/fail criteria.** Retraction
+   on jacks, lock engagement, emergency extension, and the warning and squat
+   switch logic.
+5. **The evidence.** Cycle-test and drop-test reports from the rigs above, so
+   the builder is not the first person to land on the design.
+6. **Job-shop packages.** Per-part notes on which shop class makes each part
+   (CNC, heat-treat with certs, welding), so a builder can order without a
+   shop of their own.
+7. **The right to publish all of this.** If the gear is copied from the
+   original Bellanca drawings, publishing it is a rights question for Elon,
+   not our ruling.
+
+Until that set exists, the builder's skill floor for the gear is not a
+builder skill at all: it is design engineering and testing. Once it exists,
+the floor is Medium: ordering parts from files, plus fitting, rigging and
+plumbing a hydraulic system. Welding and heat treatment stay with the shops.
 
 ## What would replace these estimates
 
 - The Aries drawings, through the TC-holder route (Elon). They would replace
-  every part count above with a count off the drawing tree.
+  every part count above with a count off the drawing tree. They would also
+  move the gear engineering to the low end of section 6.1.
 - One measured airframe (contact is Bill's call). It would settle the wing
-  twist, the tank-bay boundaries and the tail geometry.
-- A gear-leg source and its price.
+  twist, the tank-bay boundaries, the tail geometry and the gear geometry.
+- Instant quotes for the gear parts, once they are drawn. That needs an
+  account on Xometry or a peer (Bill's go-ahead).

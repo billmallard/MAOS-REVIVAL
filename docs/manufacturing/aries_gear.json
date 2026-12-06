@@ -1,0 +1,57 @@
+{
+ "cer_airframe_hours": [
+  46200.0,
+  53400.0
+ ],
+ "cer_gear_share_hours": [
+  10600.0,
+  10200.0
+ ],
+ "eng_hours_before_rework": [
+  1100,
+  2790
+ ],
+ "eng_hours": [
+  1260.0,
+  3630.0
+ ],
+ "eng_rate": [
+  120,
+  165
+ ],
+ "eng_cost": [
+  151200.0,
+  598950.0
+ ],
+ "rigs_and_nre": [
+  25000,
+  88000
+ ],
+ "test_shipsets": [
+  12535,
+  71800
+ ],
+ "one_time": [
+  188735.0,
+  758750.0
+ ],
+ "per_kit": [
+  12535,
+  35900
+ ],
+ "drop_height_in": 15.5,
+ "donor": {
+  "eng_hours": [
+   500,
+   1400
+  ],
+  "eng_cost": [
+   60000,
+   231000
+  ],
+  "per_set": [
+   10280,
+   15795
+  ]
+ }
+}
