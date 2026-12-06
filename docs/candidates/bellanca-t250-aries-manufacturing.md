@@ -5,9 +5,11 @@
 Aries (AER-3783). It sits on AERO's independent check (AER-3867, PR #13 at
 `866543e`, `docs/studies/aries/`). That check keeps the standard airframe
 (MTOW 3,150 lb, factory empty 1,850 lb, 76 gal usable) and shows range closing
-on 84-94 gal. This plan builds in 90 gal. Revised 2026-11-15 (AER-5718): the
+on 84-94 gal. This plan built in 90 gal; it now builds in 95. Revised 2026-11-15 (AER-5718): the
 hours now say what work they cover and what builder they assume, and the kit-run
-crossover now counts mold life and the kit maker's learning curve.
+crossover now counts mold life and the kit maker's learning curve. Revised
+2026-12-06 (AER-7441): the plan builds in 95 gal, AERO's range closure
+(AER-7433).
 
 Everything here is our estimate (E) unless a source is named. No drawing of
 the Aries has been found: the TCDS (A11SW) gives no dimensions, and Jane's
@@ -21,20 +23,20 @@ shop, holder or museum has been contacted. Script:
 
 | | Modern matched-hole kit (small run) | One-off builder, parts cut from files |
 |---|---|---|
-| Route | CNC-cut, matched-hole 2024-T3 kit; the design's flat and single-curve skins kept; composite cowl, duct and fairings; AM20T; 90 gal integral | the same files, cut by OSH Cut or a home router, holes final-drilled by hand |
+| Route | CNC-cut, matched-hole 2024-T3 kit; the design's flat and single-curve skins kept; composite cowl, duct and fairings; AM20T; 95 gal integral | the same files, cut by OSH Cut or a home router, holes final-drilled by hand |
 | Parts (excluding standard hardware) | 900-1,280, of which 460-690 unique | same |
 | Made from files or molds / bought | 780-1,100 / 120-190 | same |
 | Tooling | $50-185k (E) | builder's own tools, $20-34k (stage 4 home shop) |
 | Kit-run crossover | tooling under 10% of a $100-150k kit after 3-20 airframes at 80% learning, 4-20 at 90% (section 3) | not applicable |
 | Builder hours, at the pace of a maker's figure | 2,500-3,500 (E, stage 4) | 3,500-5,000 (E, stage 4) |
 | Builder hours, first-time builder | 3,750-10,500 (E) | 5,250-15,000 (E) |
-| Empty weight | 1,780-2,000 lb before engine credit; 1,690-1,940 lb with it (stage 4), plus 7-14 lb for 90 gal | same |
+| Empty weight | 1,780-2,000 lb before engine credit; 1,690-1,940 lb with it (stage 4), plus 9.5-19 lb for 95 gal | same |
 | Skill floor | Medium: Van's-level riveting, countersinking or dimpling to laminar-wing quality, tank sealing | Medium-high: fitting and final-drilling without matched holes |
-| Fuel-tank route | 90 gal integral wet wing in the spar box, sealed with polysulfide; the tank is wing structure and is tested only once the wing is built. Welded 5052 tanks are the lower-skill option at +30-45 lb (E) (section 4) | same |
+| Fuel-tank route | 95 gal integral wet wing in the spar box, sealed with polysulfide; the tank is wing structure and is tested only once the wing is built. Welded 5052 tanks are the lower-skill option at +30-45 lb (E) (section 4) | same |
 
 **What the hours cover, and for whom.** They are the builder's own hours, from
 opening the kit (or, one-off, ordering the first cut parts) to first flight. They
-cover the airframe, flight controls, gear, the 90 gal tanks, installing the AM20T
+cover the airframe, flight controls, gear, the 95 gal tanks, installing the AM20T
 from a bought firewall-forward package, and wiring a simple bought panel. They
 leave out paint and elaborate avionics, which Van's names as large time adders,
 and a custom interior (our exclusion, E). The first hours row is the pace of a maker's own figure. Its
@@ -75,7 +77,7 @@ assembly or catalogue part, counted once).
 | Fuselage (frames, longerons, stringers, skins, floor, carry-through, doors) | 250-350 | 150-220 | 120-165 | 100-140 | 15-25 | | 15-20 |
 | Landing gear and doors (retractable tricycle) | 40-60 | 25-35 | 12-18 | 10-15 | 8-12 | | 10-15 |
 | Flight controls | 60-90 | 40-60 | 15-20 | 10-15 | 20-30 | | 15-25 |
-| Fuel system, 90 gal integral | 25-40 | 15-25 | 8-12 | 4-8 | 2-4 | | 11-16 |
+| Fuel system, 95 gal integral | 25-40 | 15-25 | 8-12 | 4-8 | 2-4 | | 11-16 |
 | Firewall forward, AM20T | 30-50 | 25-40 | 8-12 | 4-8 | 3-6 | 3-5 | 12-19 |
 | Composite fairings (cowl, tips, fin cap, fillets, gear-door fairings) | 12-18 | 10-14 | | | | 12-18 | |
 | Cabin, windows, panel, seats, interior | 40-70 | 30-50 | 10-20 | 5-10 | | 0-4 | 25-36 |
@@ -182,10 +184,56 @@ band is anchored on Van's RV-10 price, which comes from a run of thousands. A
 10-kit run would not get that labour rate, so the band is optimistic for a small
 run.
 
-## 4. The 90 gallons
+## 4. The 95 gallons
 
+**The plan now builds in 95 gal usable (AER-7441, 2026-12-06).** AERO's range
+closure (AER-7433, `docs/studies/aries/README.md`, section 6) applies the
+cooling and propeller bands to the added fuel. It needs 94.2 gal for 1,000 nm
+plus a 45 min reserve at full continuous power on a good radiator duct, on the
+8,000 ft engine case, so it closes on 95. That is 19 gal over the standard 76,
+or 9.5 gal per wing.
+
+- **Length.** 1.0-1.8 ft more bay per wing. The 1.0-1.25 ft end is the spar
+  box below. The 1.4-1.8 ft end is a bay with the original tank's section, if
+  the TCDS arm means what we think it does (next bullet). The wing has about
+  13.7 ft of span per side outboard of the fuselage (AERO). The original tank
+  takes about 4-7 ft of it, so 95 gal fits on either reading. The span is
+  fixed, so this adds no ribs and no tooling. It moves the tank-end rib
+  outboard. Ribs that were dry become sealed tank ribs with baffle holes. The
+  bay gains sealant, longer access-panel runs and perhaps one more baffle.
+  Section 1's fuel-system count (25-40 parts) covers it.
+- **The TCDS arm reads the other way.** TCDS A11SW (re-read on FAA DRS,
+  2026-12-06) puts the datum "100 inches forward of wing leading edge" and the
+  "2 wing tanks at +117". So the tank centroid is at 26% of the 65 in chord.
+  AERO noticed that this sits forward of our spar box. The box's centroid is
+  +123 to +126, at 35-40% chord. We ran the section numbers
+  (`docs/manufacturing/aries_tank_section.py`). The section is a NACA 64-series
+  thickness form at 12% t/c, a stand-in for the Aries's modified 6-series
+  section, with 0-1 in of depth lost to skins and stringers. A bay that reaches
+  the leading edge and still has its centroid at 26% must end at 43-45% chord.
+  It holds 6.5-7.0 gal per foot, or 5.4 if it runs only from 10% to 40%. So a
+  tank further forward holds *less* per foot than the 15-60% box, not more. The
+  extension would be longer, not shorter. The arm fits the original tank
+  sitting forward of a main spar at about 40-45% chord, in the leading edge.
+  That is our inference from one number, not a drawing. Whether the tanks
+  were integral or bladders is not known either. Neither reading changes the
+  range. The added fuel then sits at about +117 rather than +124, so AERO's
+  CG shifts at +117 are the likelier ones.
+- **Weight.** 9.5-19 lb empty: 0.5-1.0 lb per added gallon (Raymer eq. 15.53,
+  as AERO used, up to our stage 4 rate). Fuel and payload trade as in AERO's
+  payload-range table: at the TCDS gross every added gallon is 6 lb of payload
+  at full fuel.
+- **Hours.** Sealing 1.0-1.8 ft more bay per wing is inside the wing hours, as
+  the 90 gal was. It does not move the hours band. It adds sealing sessions,
+  not find-and-fix loops, so the 2-4 weeks of tank calendar per wing stand (E).
+- **What we can't see.** No drawing shows where the original tank bay ends,
+  where the spars sit, or what is outboard of the tank. Without a drawing, the
+  1.0-1.8 ft is an envelope, not a tank design. A measured airframe would
+  settle it (contact is Bill's call).
+
+**The earlier 90 gal sizing (AER-3868, 2026-10-25), kept for the record.**
 AERO's closers need 84.7-86.4 gal usable for 1,000 nm plus 45 minutes at 65%
-of take-off power, and 91.8-94.1 gal at full continuous (AER-3867), against 76 gal standard. We plan 90 gal.
+of take-off power, and 91.8-94.1 gal at full continuous (AER-3867), against 76 gal standard. We planned 90 gal.
 
 - **Volume per foot of bay.** Stage 4 put it at 11 gal per foot of span
   between the spars. A spar box from 15-20% to 55-60% chord, at an average 11%
@@ -210,10 +258,12 @@ of take-off power, and 91.8-94.1 gal at full continuous (AER-3867), against 76 g
   plan: TCDS A11SW puts the tanks at +117, 26% of the 65 in chord, which is
   forward of the centroid of the 15-60% spar box above (about +122 to +125).
   The original tanks may reach forward of the front spar. If so, the volume
-  per foot is higher than 7.6-9.8 gal.
+  per foot is higher than 7.6-9.8 gal. (Answered above: a tank centred at 26%
+  chord holds less per foot, not more.)
 
 **The tank route (AER-6945, 2026-11-29).** The Aries is the lead candidate
-(AER-6906), and its range target rests on these 90 gal. So the tank gets its own
+(AER-6906), and its range target rests on these 95 gal (90 when this route
+was written). So the tank gets its own
 line here instead of being folded into the wing.
 
 - **Route: integral metal wet wing.** The spar webs, the tank-end ribs and the
@@ -223,8 +273,8 @@ line here instead of being folded into the wing.
   kit parts are the same cut and formed 2024-T3 as the rest of the wing. The bay
   adds only the tank-end ribs, baffles, access-panel doublers and fittings that
   section 1 counts under "Fuel system" (25-40 parts). It is the lightest route.
-  Its base weight is already in the stage 4 empty weight, and the 90 gal adds
-  7-14 lb (above).
+  Its base weight is already in the stage 4 empty weight, and the 95 gal adds
+  9.5-19 lb (above).
 - **Skill floor.** Sealing is the one tank skill the builder must own. It is a
   Van's-kit skill, so it does not move the plan's Medium floor. But a leak found
   after closing is a structural repair: open the bay, strip it and reseal. Never
