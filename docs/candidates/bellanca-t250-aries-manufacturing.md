@@ -9,7 +9,7 @@ on 84-94 gal. This plan built in 90 gal; it now builds in 95. Revised 2026-11-15
 hours now say what work they cover and what builder they assume, and the kit-run
 crossover now counts mold life and the kit maker's learning curve. Revised
 2026-12-06 (AER-7441): the plan builds in 95 gal, AERO's range closure
-(AER-7433).
+(AER-7433), and books the retract gear as re-derived structure (AER-6920).
 
 Everything here is our estimate (E) unless a source is named. No drawing of
 the Aries has been found: the TCDS (A11SW) gives no dimensions, and Jane's
@@ -32,6 +32,7 @@ shop, holder or museum has been contacted. Script:
 | Builder hours, first-time builder | 3,750-10,500 (E) | 5,250-15,000 (E) |
 | Empty weight | 1,780-2,000 lb before engine credit; 1,690-1,940 lb with it (stage 4), plus 9.5-19 lb for 95 gal | same |
 | Skill floor | Medium: Van's-level riveting, countersinking or dimpling to laminar-wing quality, tank sealing | Medium-high: fitting and final-drilling without matched holes |
+| Retract gear | re-derived by the kit maker: engineering and a cycle-test rig as tooling, job-shop legs, trunnions and actuators per kit; not yet priced (section 1) | needs a published, tested gear design, which nobody has yet; re-deriving it is engineering work, not builder skill |
 | Fuel-tank route | 95 gal integral wet wing in the spar box, sealed with polysulfide; the tank is wing structure and is tested only once the wing is built. Welded 5052 tanks are the lower-skill option at +30-45 lb (E) (section 4) | same |
 
 **What the hours cover, and for whom.** They are the builder's own hours, from
@@ -95,9 +96,8 @@ been found, so we assume the tail surfaces are tapered, with unique ribs.
 engine and its welded mount; the propeller; the radiator and exhaust; fuel
 pumps, selector, senders and filters; windows and windshield (formed acrylic);
 seats or seat frames; avionics and wiring. We have not found a catalogue main
-gear for a 3,150 lb retractable single. The gear legs are probably a service
-part made to drawing, at a price not checked. Gear actuation and leg sourcing
-is the largest open item on the bought side.
+gear for a 3,150 lb retractable single, so the gear has moved off this list
+(below).
 
 **Retract gear is re-derived structure, not a bought part** (AER-7433,
 2026-12-06, from MANUFACTURING's AER-6920 finding, accepted in the weekly deck
@@ -107,6 +107,17 @@ emergency extension are engineering hours plus job-shop parts, with a
 cycle-test rig. They are not a catalogue line. Hours and cost: not yet priced
 (MANUFACTURING). The part counts in section 1 still count the gear assembly;
 its "bought" column now means made to drawing by a job shop.
+
+How the cost splits (MANUFACTURING, AER-7441). For a kit run, the
+re-derivation and the cycle-test rig are one-time engineering. They belong
+in section 3's tooling, spread over the run like the CAD. The legs,
+trunnions, links and actuators are a per-kit job-shop cost inside the kit
+price. The builder's hours to install the gear are already in the hours
+above. A one-off builder has no kit maker to do the re-derivation. They need
+a published, tested gear design, and none exists. Re-deriving a retract
+mechanism is design engineering and testing, not a builder skill. So until
+someone publishes one, the gear is what limits the one-off column. It is the
+largest open item in this plan.
 
 **What never comes from a home shop:** gear legs, the engine mount, heat-treated
 fittings (the wing carry-through and the stabilator hinge and torque tube if

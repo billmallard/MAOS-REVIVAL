@@ -45,7 +45,8 @@ ARIES = {
          "slab-sided, flat and single-curve skins (Plane & Pilot); nearly every part unique"),
         ("Landing gear and doors (retractable tricycle)",
          {"cut": (12, 18), "form": (10, 15), "mach": (8, 12), "buy": (10, 15)}, (25, 35),
-         "legs, actuators, wheels and brakes bought or service-made"),
+         "wheels and brakes bought; legs, trunnions and actuators re-derived and made to drawing by a "
+         "job shop (AER-6920), counted in the buy column"),
         ("Flight controls (yoke, pushrods, bellcranks, cables, trim)",
          {"cut": (15, 20), "form": (10, 15), "mach": (20, 30), "buy": (15, 25)}, (40, 60), ""),
         ("Fuel system, 95 gal integral",
