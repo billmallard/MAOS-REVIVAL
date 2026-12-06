@@ -1,7 +1,7 @@
 {
  "designs": {
   "Bellanca T-250 Aries": {
-   "route": "matched-hole aluminium kit; flat and single-curve skins kept; AM20T; 90 gal",
+   "route": "matched-hole aluminium kit; flat and single-curve skins kept; AM20T; 95 gal",
    "split": {
     "cut": [
      368,
@@ -165,7 +165,7 @@
       25,
       35
      ],
-     "note": "legs, actuators, wheels and brakes bought or service-made"
+     "note": "wheels and brakes bought; legs, trunnions and actuators re-derived and made to drawing by a job shop (AER-6920), counted in the buy column"
     },
     {
      "name": "Flight controls (yoke, pushrods, bellcranks, cables, trim)",
@@ -194,7 +194,7 @@
      "note": ""
     },
     {
-     "name": "Fuel system, 90 gal integral",
+     "name": "Fuel system, 95 gal integral",
      "split": {
       "cut": [
        8,

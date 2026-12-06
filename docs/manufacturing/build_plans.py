@@ -28,7 +28,7 @@ import sys
 
 ARIES = {
     "name": "Bellanca T-250 Aries",
-    "route": "matched-hole aluminium kit; flat and single-curve skins kept; AM20T; 90 gal",
+    "route": "matched-hole aluminium kit; flat and single-curve skins kept; AM20T; 95 gal",
     "assemblies": [
         ("Wing structure, both halves (spars, ribs, skins, stringers, tank bay, gear bay)",
          {"cut": (130, 170), "form": (110, 140), "mach": (12, 20), "buy": (6, 10)}, (55, 80),
@@ -45,10 +45,11 @@ ARIES = {
          "slab-sided, flat and single-curve skins (Plane & Pilot); nearly every part unique"),
         ("Landing gear and doors (retractable tricycle)",
          {"cut": (12, 18), "form": (10, 15), "mach": (8, 12), "buy": (10, 15)}, (25, 35),
-         "legs, actuators, wheels and brakes bought or service-made"),
+         "wheels and brakes bought; legs, trunnions and actuators re-derived and made to drawing by a "
+         "job shop (AER-6920), counted in the buy column"),
         ("Flight controls (yoke, pushrods, bellcranks, cables, trim)",
          {"cut": (15, 20), "form": (10, 15), "mach": (20, 30), "buy": (15, 25)}, (40, 60), ""),
-        ("Fuel system, 90 gal integral",
+        ("Fuel system, 95 gal integral",
          {"cut": (8, 12), "form": (4, 8), "mach": (2, 4), "buy": (11, 16)}, (15, 25),
          "pumps, selector, senders, filters bought; tank sealing is builder work"),
         ("Firewall forward, AM20T (mount, radiator, duct, exhaust, ECU backup)",

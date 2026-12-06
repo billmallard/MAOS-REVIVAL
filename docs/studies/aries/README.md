@@ -226,15 +226,120 @@ the range much.
 - The added tank volume and the MTOW increase are envelope estimates. Neither
   has a structural check, and STRUCTURES is not routed to this issue.
 
+## 6. Closing the range at speed (AER-7433, 2026-12-06)
+
+The Aries is the lead candidate (Bill, AER-6906), and range is its one open
+miss. On 76 gal at continuous power it flies 905 / 930 nm (AM-low / AM-high)
+with no reserve, 766 / 782 nm with 45 minutes. Sections 1 and 3 sized the fuel
+that closes it, but on the stage 3 cooling and propeller assumptions. The
+cooling band (AER-6292) and the propeller band (AER-5717) came later and were
+never applied to the added-fuel case. This section crosses all three levers
+on the section 2 model (k 1.290). Script:
+[`range_close.py`](range_close.py); generated tables:
+[`range_close.md`](range_close.md). **Every number is ours (E).** The AM20T
+ratings (195 hp continuous, BSFC 0.45, the two critical altitudes) are still
+assumed, as everywhere in this study.
+
+**The answer: it closes, on fuel, with the radiator duct as a requirement.**
+At **95 gal usable** (+19 gal), with a well-designed radiator duct and a
+propeller no worse than the stage 3 formula (about 0.83 installed), the Aries
+flies **1,000 nm with a 45-minute reserve at full continuous power: 184 / 196
+KTAS**. It has 1,010 / 1,043 nm with the reserve and 1,149 / 1,190 nm without
+one. Useful load stays at **1,281-1,290 lb** on the factory empty weight, or
+1,131-1,141 lb at MANUFACTURING's heavy rebuild end with no engine credit.
+Both are over the 1,000 lb target. Payload with full fuel falls from 844 to
+711-720 lb. MANUFACTURING's planned 90 gal makes 1,000 nm with no reserve at
+continuous power in every corner but the worst (a poor duct and eta 0.75:
+969 / 998 nm). With the reserve, on a good duct and the formula propeller, it
+makes it at 178 / 193 KTAS, below full continuous speed.
+
+**Each lever, alone** (`range_close.md` sections 1-3; AM-low / AM-high):
+
+| Lever | Range of the lever | Mass | Gross | Change in the fuel that closes 1,000 nm at continuous power | Limited by |
+|---|---|---|---|---|---|
+| **Added fuel**, integral wet wing in the spar box (MANUFACTURING's route, AER-6945) | 76 → 95 gal | +9.5-19 lb tank (0.5-1.0 lb/gal: Raymer eq. 15.53 to MANUFACTURING's AER-3868 rate) plus 114 lb of fuel | TCDS 3,150 lb, unchanged | needs 83.5 / 81.2 and 94.2 / 91.9 gal with a good duct and the formula prop | **Not physics.** The wing has the volume (below). The limit is the TCDS gross: every gallon is 6 lb of payload at full fuel |
+| Added fuel, welded 5052 tanks instead (MANUFACTURING's lower-skill option) | same | +30-45 lb, and about 10% more bay | unchanged | same fuel | same; 20-30 lb more payload lost at full fuel |
+| **Cooling duct** quality on the liquid-cooled AM20T | good duct (zeta 0.35, coolant 0.7 x shaft power) to poor (zeta 0.90, coolant 1.0 x) | within the installation; nothing separate booked | unchanged | good duct +0.1 gal; poor duct +5.4 to +5.7 gal, and 13-14 KTAS slower | **Physics bound to the good side:** with no cooling drag at all, 76 gal reaches only 921 / 947 nm. The poor side is a design result, so the duct is a requirement (below) |
+| **Propeller efficiency** | 0.75 to 0.85 installed, against the 0.83 formula; drag held (AER-5717 reading (a)) | ±0 | unchanged | 0.75: +3.3 gal and -8 KTAS; 0.85: -0.8 gal | **Physics.** Closing 1,000 nm on 76 gal at continuous power needs an installed eta of 0.985 (AM-high) or none below 0.99 (AM-low). That is above the Froude ideal at this cruise point (0.975), so no propeller can do it |
+| *Engine fuel burn (not a lever; an assumption)* | BSFC 0.42 to 0.48 | - | - | 0.42: -5.2 to -6.0 gal; 0.48: +5.2 to +6.0 gal | **Our assumption.** It is the largest single unknown, as in section 4. Aeromomentum's measured cruise fuel flow would settle it |
+
+So propeller and cooling cannot close the gap alone, on physics: a perfect
+propeller and a zero-drag radiator each leave 76 gal short. Fuel is the only
+lever that closes it, and the duct and propeller decide how much fuel it takes.
+Everything in the "range of the lever" column is our assumption, except the
+TCDS gross and stations.
+
+**The duct is a requirement, not an option** (`range_close.md` section 3b).
+At the poor end of both bands together (poor duct and eta 0.75), 95 gal makes
+1,000 nm with a 45 min reserve only at 156 / 167 KTAS. On AM-low that is under
+the floor. For 95 gal to hold 1,000 nm plus 45 minutes at 175 KTAS on AM-low,
+the duct's internal loss must stay at or under zeta 0.68 (exit at 0.57 of
+flight speed) if the coolant heat equals the shaft power and the propeller
+matches the formula. The limit is 0.19-0.26 if the propeller is only 0.75. On
+90 gal the limit at 175 KTAS is zeta 0.44-0.58, and nothing at eta 0.75.
+That makes the radiator duct and the propeller match the two
+installation items the range target now rests on. They go to whoever designs
+the firewall-forward installation, as a requirement.
+
+**At the speed floor.** At 161 KTAS, 1,000 nm with no reserve takes 65-77 gal
+on a good duct and 72-90 gal on a poor one. With 45 minutes it takes 72-86 gal
+on a good duct and 80-100 gal on a poor one (`range_close.md` section 3a). Flying at the
+floor is the fallback if the duct disappoints. It is not the configuration.
+
+**Where the added fuel goes, and the CG.** TCDS A11SW (T) puts the two wing
+tanks at +117, 17 in aft of the leading edge, or 26% of the 65 in chord. It
+puts the gross-weight CG band at +118.5 to +121.8 (28-34% of chord). Total
+capacity is 80 gal (76 usable). At 5.4-9.8 gal per foot (MANUFACTURING,
+AER-3868 and AER-7441), the original tank is about 4-7 ft of bay per side. Each wing has
+about 13.7 ft of span outboard of the fuselage. The mains retract into the
+fuselage, under the rear seat, not into the wing. So +9.5 gal per side is
+about 1.0-1.8 ft more bay outboard of the original tank-end rib. The wing
+has room for it. What sits there today is unknown, because no drawing has
+been found. The CG
+effect is small because the fuel sits just ahead of the CG band. At gross, 114
+lb of added fuel displacing rear-seat payload moves the CG 1.1 in forward;
+displacing baggage moves it 2.1 in. Burning it moves the CG 0.14 in aft
+(E, CG taken mid-band). The gross band is 3.3 in wide, and no Aries empty CG is
+published. So whether a given loading stays inside it is a weight-and-balance
+check for the rebuilt airframe, not something this study can show. The AM20T's
+lighter nose (about -64 lb installed, the stage 3 engine fit) moves the CG aft.
+The added fuel moves it forward and partly offsets that.
+
+**The tank arm, and what it does to the bay length (MANUFACTURING's review,
+AER-7441).** MANUFACTURING's tank volume assumed a spar box from 15-20% to
+55-60% chord, whose centroid is about +123 to +126, aft of the TCDS tank arm
+of +117. A tank centred at 26% chord has to sit forward overall: if it reaches
+the leading edge it stops at about 44% chord. Its section areas
+(`docs/manufacturing/aries_tank_section.py`, NACA 64-series form at 12%)
+give 5.4-7.0 gal per foot for such a tank, **less** than the 6.9-9.9 of the
+box, so an extension of the same section is **longer**: 1.4-1.8 ft per wing
+against 1.0-1.25. The arm fits a leading-edge tank ahead of a main spar at
+about 40-45% chord; that is an inference from one number, not a drawing. The
+CG shifts above, at +117, are therefore the likelier figures. If the added bay
+sat at +124 instead, the shifts would fall to 0.8-1.8 in. Neither case changes
+the range result.
+
+**What it does not show.** No tank structure, slosh, vent or unusable-fuel
+design. No structural check of the longer tank bay. STRUCTURES is paused. The
+added bay's position is an envelope, as in section 3.
+
+**Retract gear.** All of this keeps the Aries's retractable gear; the drag
+build-up has no gear term. MANUFACTURING found no supplier that sells retract
+systems to manned kits (AER-6920, 2026-11-29, one search, marked to re-check).
+This study therefore books the gear as re-derived structure, not a catalogue
+part. The booking is in the candidate dossier, stage 4.
+
 ## Regenerating
 
-From the repo root (about 3 minutes, then about 1 minute each):
+From the repo root (about 3 minutes, then about 1 minute each; `range_close.py`
+about 3 minutes):
 
 ```
 python3 docs/studies/aries/aries_check.py         # results.json, tables.md
 cd docs/studies/aries
 python3 aries_closers.py                           # closers.json, closers.md
 python3 aries_payload_range.py                     # payload_range.json, payload_range.md
+python3 range_close.py                             # range_close.json, range_close.md (AER-7433)
 ```
 
 `aries_check.py` imports `perf.py` and `run_check.py` from
