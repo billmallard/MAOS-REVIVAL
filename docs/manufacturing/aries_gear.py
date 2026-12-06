@@ -38,7 +38,7 @@ ENG_RATE = (120, 165)
 # photographs and published dimensions. Shock struts are designed, not adapted.
 ENGINEERING = [
     ("Requirements and ground loads: load cases, gear geometry against the airframe "
-     "(track, tip-back, turnover), retracted envelope in the wing and centre section", (80, 200)),
+     "(track, tip-back, turnover), retracted envelope in the fuselage under the rear seat, and the nose bay", (80, 200)),
     ("Retraction kinematics: main and nose linkages, over-centre locks, clearances, mechanism CAD", (120, 300)),
     ("Legs: two main and one nose shock strut (oleo or trailing link), sized and detailed", (150, 400)),
     ("Trunnions, attach fittings and their stress (with STRUCTURES for the airframe side)", (120, 300)),

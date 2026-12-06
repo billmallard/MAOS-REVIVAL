@@ -357,7 +357,7 @@ line here instead of being folded into the wing.
 - **A higher MTOW** for 1,000 lb of payload over 1,000 nm (+160 to +280 lb,
   AER-3867) is a structural re-substantiation. It is not in this plan.
 - **The retract gear:** yes. The legs, trunnions and their attach fittings
-  carry the landing loads into the wing. Section 6 prices the hours, but the
+  carry the landing loads into the wing and fuselage. Section 6 prices the hours, but the
   ground loads and the airframe side of the fittings are STRUCTURES work, and
   STRUCTURES is paused.
 
@@ -399,7 +399,7 @@ designed in both cases, not adapted.
 
 | Task | Hours (E) |
 |---|---|
-| Requirements and ground loads: load cases, gear geometry against the airframe (track, tip-back, turnover), retracted envelope in the wing and centre section | 80-200 |
+| Requirements and ground loads: load cases, gear geometry against the airframe (track, tip-back, turnover), retracted envelope in the fuselage under the rear seat, and the nose bay | 80-200 |
 | Retraction kinematics: main and nose linkages, over-centre locks, clearances, mechanism CAD | 120-300 |
 | Legs: two main and one nose shock strut (oleo or trailing link), sized and detailed | 150-400 |
 | Trunnions, attach fittings and their stress (with STRUCTURES for the airframe side) | 120-300 |
@@ -513,7 +513,7 @@ Used Piper parts cost about **$10-16k a set (E)**: two mains at $2,000-3,500
 each, a nose strut at $1,595-1,995, $1,000-3,000 of inspection, NDT and
 overhaul (E), and a new power pack at $3,685-3,800. The engineering does not go
 away. The strut and actuator design drops out, but the loads, the kinematics
-in the Aries' wing and centre section, the attach fittings, the locks, the
+in the Aries' fuselage bay under the rear seat, the attach fittings, the locks, the
 emergency extension and the tests stay: **500-1,400 hours, $60-231k (E)**. A
 donor's rated gross weight and wheel well must also suit a 3,150 lb Aries.
 The Arrow is a lighter airplane than the Aries, and the PA-32R and Malibu are
@@ -533,7 +533,7 @@ needs:
    callouts. A STEP file for each machined part, so it can be uploaded to an
    instant-quote service.
 2. **The installation drawings.** Where the gear attaches to the wing and
-   centre section, and the reinforcement there. These are STRUCTURES drawings,
+   fuselage, the bay under the rear seat that the mains retract into, and the reinforcement there. These are STRUCTURES drawings,
    and they depend on the airframe drawings (Elon's rights route) or a measured
    airframe.
 3. **A bought-parts list with part numbers.** Power pack, cylinders, switches,
