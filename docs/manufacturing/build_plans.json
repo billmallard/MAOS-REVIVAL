@@ -978,60 +978,71 @@
       8000,
       25000
      ]
+    ],
+    [
+     "Retract gear re-derivation: engineering, cycle- and drop-test rigs, test shipsets, job-shop NRE",
+     [
+      188735.0,
+      758750.0
+     ]
     ]
    ],
    "total": [
-    50500,
-    185000
+    239235.0,
+    943750.0
    ],
    "kit_price": [
     100000,
     150000
    ],
+   "kit_extra": [
+    12535,
+    35900
+   ],
    "crossover_10pct": [
-    4,
-    19
+    13,
+    84
    ],
    "per_kit": {
     "10": {
      "tooling_over_n": [
-      5050.0,
-      18500.0
+      23923.5,
+      94375.0
      ],
      "with_repulls": [
-      5050.0,
-      18500.0
+      23923.5,
+      94375.0
      ]
     },
     "25": {
      "tooling_over_n": [
-      2020.0,
-      7400.0
+      9569.4,
+      37750.0
      ],
      "with_repulls": [
-      2020.0,
-      7400.0
+      9569.4,
+      37750.0
      ]
     },
     "50": {
      "tooling_over_n": [
-      1010.0,
-      3700.0
+      4784.7,
+      18875.0
      ],
      "with_repulls": [
-      1125.5555555555557,
-      4061.1111111111113
+      4900.2555555555555,
+      19236.11111111111
      ]
     }
    },
    "crossover_10pct_life_learning": {
     "80%": [
-     3,
-     20
+     14,
+     110
     ],
     "90%": [
-     4,
-     20
+     13,
+     99
     ]
    },
    "kit_price_factor": {
@@ -1080,6 +1091,7 @@
     82986.73343999998
    ],
    "kit_price": null,
+   "kit_extra": null,
    "crossover_10pct": null
   },
   "Prescott, route A (metal wing and tail)": {
@@ -1135,6 +1147,7 @@
     90000,
     140000
    ],
+   "kit_extra": null,
    "crossover_10pct": [
     6,
     27
@@ -1265,6 +1278,7 @@
     100000,
     160000
    ],
+   "kit_extra": null,
    "crossover_10pct": [
     8,
     34

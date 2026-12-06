@@ -13,7 +13,13 @@ Usage:
 """
 import json
 import math
+import os
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import aries_gear  # noqa: E402  (retract gear one-time and per-kit cost, AER-7442)
+
+GEAR = aries_gear.summary()
 
 # ---------------------------------------------------------------------------
 # Routes. "make" says who makes the part:
@@ -198,6 +204,9 @@ def tooling():
          (formed_unique[0] * FORM_BLOCK[0], formed_unique[1] * FORM_BLOCK[1])),
         ("Assembly jigs (wing, fuselage, tail)", (10_000, 30_000)),
         ("Molds: cowl, radiator duct, tips, fairings, 65-70 ft2", (8_000, 25_000), MOLD),
+        # AER-7442: engineering, rigs, test shipsets and job-shop NRE (aries_gear.py)
+        ("Retract gear re-derivation: engineering, cycle- and drop-test rigs, test shipsets, job-shop NRE",
+         tuple(GEAR["one_time"])),
     ]
     sm = ARIES_GEOM["skin_mold_ft2"]
     # One skin mold pair makes both wings, so each kit takes two pulls: if this
@@ -252,6 +261,11 @@ KIT_PRICE = {
 # every route, because neither is GA kit data. LABOUR is the maker's labour as a
 # share of the kit price at 10 kits (E; no published kit cost breakdown found).
 LEARNING = (0.80, 0.90)
+
+# Per-kit cost added on top of the kit-price band, outside the learning curve
+# (job-shop parts bought at a 10-kit batch price). The Aries band is anchored on a
+# fixed-gear RV-10, so the retract gear's job-shop parts are added (AER-7442).
+KIT_EXTRA = {"Aries, matched-hole kit": tuple(GEAR["per_kit"])}
 LABOUR = {
     "Aries, matched-hole kit": (0.25, 0.40),
     "Prescott, route A (metal wing and tail)": (0.30, 0.45),
@@ -277,26 +291,32 @@ def tooling_at(n, total, molds, life):
     return total + molds * REPULL * (sets - 1)
 
 
-def kit_price_at(n, kit, labour, rate):
-    """Kit price at run size n, with the maker's labour share on the learning curve."""
-    return kit * (1 - labour + labour * cum_avg(n, rate) / cum_avg(10, rate))
+def kit_price_at(n, kit, labour, rate, extra=0):
+    """Kit price at run size n, with the maker's labour share on the learning curve,
+    plus a per-kit `extra` that does not learn."""
+    return kit * (1 - labour + labour * cum_avg(n, rate) / cum_avg(10, rate)) + extra
 
 
-def crossover_life(t, kit, labour, rate, share=0.10):
+def crossover_life(t, kit, labour, rate, share=0.10, extra=(0, 0)):
     """Airframes until per-kit tooling, mold re-pulls included, is under `share` of the
     kit price at that run size. Low end: low tooling, high kit price, long mold life;
     high end: the reverse. Labour share taken at whichever end is worse for that bound.
     None means not reached within N_MAX kits."""
-    def first(tool, molds, k, life, lab):
+    def first(tool, molds, k, life, lab, ex):
         for n in range(1, N_MAX + 1):
-            if tooling_at(n, tool, molds, life) / n <= share * kit_price_at(n, k, lab, rate):
+            if tooling_at(n, tool, molds, life) / n <= share * kit_price_at(n, k, lab, rate, ex):
                 return n
         return None
-    lo_end = [first(t["total"][0], t["molds"][0], kit[1], MOLD_LIFE[1], lab) for lab in labour]
-    hi_end = [first(t["total"][1], t["molds"][1], kit[0], MOLD_LIFE[0], lab) for lab in labour]
+    lo_end = [first(t["total"][0], t["molds"][0], kit[1], MOLD_LIFE[1], lab, extra[1]) for lab in labour]
+    hi_end = [first(t["total"][1], t["molds"][1], kit[0], MOLD_LIFE[0], lab, extra[0]) for lab in labour]
     lo = min(n for n in lo_end if n is not None)
     hi = None if None in hi_end else max(hi_end)
     return lo, hi
+
+
+def kit_with_extra(k):
+    ex = KIT_EXTRA.get(k, (0, 0))
+    return (KIT_PRICE[k][0] + ex[0], KIT_PRICE[k][1] + ex[1])
 
 
 def fmt_k(v):
@@ -332,7 +352,8 @@ def main():
     tl = tooling()
     res["tooling"] = {k: {"lines": v["lines"], "total": v["total"],
                           "kit_price": KIT_PRICE.get(k),
-                          "crossover_10pct": crossover(v["total"], KIT_PRICE[k]) if k in KIT_PRICE else None}
+                          "kit_extra": KIT_EXTRA.get(k),
+                          "crossover_10pct": crossover(v["total"], kit_with_extra(k)) if k in KIT_PRICE else None}
                       for k, v in tl.items()}
     for k in KIT_PRICE:
         v = tl[k]
@@ -342,7 +363,8 @@ def main():
                                  tooling_at(n, v["total"][1], v["molds"][1], MOLD_LIFE[0]) / n]}
             for n in (10, 25, 50)}
         res["tooling"][k]["crossover_10pct_life_learning"] = {
-            f"{int(r * 100)}%": crossover_life(v, KIT_PRICE[k], LABOUR[k], r) for r in LEARNING}
+            f"{int(r * 100)}%": crossover_life(v, KIT_PRICE[k], LABOUR[k], r, extra=KIT_EXTRA.get(k, (0, 0)))
+            for r in LEARNING}
         res["tooling"][k]["kit_price_factor"] = {
             f"{int(r * 100)}%": {n: [kit_price_at(n, 1, LABOUR[k][0], r), kit_price_at(n, 1, LABOUR[k][1], r)]
                                 for n in (5, 25, 50)} for r in LEARNING}
@@ -353,8 +375,9 @@ def main():
             print(f"| {n} | {fmt_k(c)} |")
         print(f"| **Total** | **{fmt_k(v['total'])}** |")
         if k in KIT_PRICE:
-            c = crossover(v["total"], KIT_PRICE[k])
-            print(f"\nKit price {fmt_k(KIT_PRICE[k])} (E): tooling under 10% of it after {c[0]}-{c[1]} airframes"
+            c = crossover(v["total"], kit_with_extra(k))
+            ex = f" plus {fmt_k(KIT_EXTRA[k])} of retract gear" if k in KIT_EXTRA else ""
+            print(f"\nKit price {fmt_k(KIT_PRICE[k])}{ex} (E): tooling under 10% of it after {c[0]}-{c[1]} airframes"
                   " (tooling / N).")
             print(f"\nMolds {fmt_k(v['molds'])} of it; mold life {MOLD_LIFE[0]}-{MOLD_LIFE[1]} pulls; "
                   f"re-pull {REPULL:.0%} of the mold line; maker labour {LABOUR[k][0]:.0%}-{LABOUR[k][1]:.0%} "
