@@ -89,13 +89,22 @@ over a quarter of the airframe's parts but about an eighth of its unique parts. 
 fuselage and the tail carry most of the unique-part count. No tail drawing has
 been found, so we assume the tail surfaces are tapered, with unique ribs.
 
-**What gets bought:** gear legs, retract actuators, wheels and brakes; the
+**What gets bought:** wheels and brakes; the
 engine and its welded mount; the propeller; the radiator and exhaust; fuel
 pumps, selector, senders and filters; windows and windshield (formed acrylic);
 seats or seat frames; avionics and wiring. We have not found a catalogue main
 gear for a 3,150 lb retractable single. The gear legs are probably a service
 part made to drawing, at a price not checked. Gear actuation and leg sourcing
 is the largest open item on the bought side.
+
+**Retract gear is re-derived structure, not a bought part** (AER-7433,
+2026-12-06, from MANUFACTURING's AER-6920 finding, accepted in the weekly deck
+for the week of 2026-12-06). No supplier was found that sells retract systems
+for manned kits. The legs, trunnions, kinematics, actuation, locks and
+emergency extension are engineering hours plus job-shop parts, with a
+cycle-test rig. They are not a catalogue line. Hours and cost: not yet priced
+(MANUFACTURING). The part counts in section 1 still count the gear assembly;
+its "bought" column now means made to drawing by a job shop.
 
 **What never comes from a home shop:** gear legs, the engine mount, heat-treated
 fittings (the wing carry-through and the stabilator hinge and torque tube if
