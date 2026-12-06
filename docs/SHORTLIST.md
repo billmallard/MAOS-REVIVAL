@@ -111,6 +111,21 @@ miss. Details are in the
 **No ranking changes.** **Bill accepted the finding (2026-11-29, AER-6906): the Aries is the lead.** The
 Prescott stays on the shortlist as record, and its nose-bay work is parked.
 
+**Revision 11 (2026-12-06, AER-7433).** Does the Aries's range miss close at
+speed? **Yes, on fuel, with the radiator duct as a requirement.** At 95 gal
+usable (+19 gal in the integral wet wing, 9.5-19 lb), on a well-designed duct
+and a propeller no worse than the stage 3 formula, it flies 1,000 nm with a
+45 min reserve at full continuous power, 184-196 KTAS. It keeps 1,281-1,290 lb
+useful at the TCDS gross (1,131-1,141 lb at MANUFACTURING's heavy rebuild end).
+Payload with full fuel falls from 844 to 711-720 lb. The propeller and the duct
+cannot close it alone: closing on 76 gal would need a propeller above the
+Froude ideal, and even zero cooling drag leaves it at 921-947 nm. At the poor
+end of both bands, 95 gal holds the reserve only at 156-167 KTAS, so the duct's
+internal loss becomes a design requirement. All numbers are ours (E), on the
+assumed AM20T ratings. Details are in
+[the Aries study, section 6](studies/aries/README.md#6-closing-the-range-at-speed-aer-7433-2026-12-06).
+**No ranking changes.**
+
 ## Bill's pick (2026-10-25)
 
 **The Bellanca T-250 Aries and the Prescott Pusher go forward.** Bill accepted
@@ -129,7 +144,7 @@ critical-altitude cases (8,000 ft and 16,000 ft cruise); see
 
 | Rank | Design | Seats | As published: useful load / range / cruise, against the targets | Our check on the AM20T: KTAS / useful load / range on full fuel at continuous power, against the targets | Rights (stage 2) | Safety record | Why it died; does a revival fix it? |
 |---|---|---|---|---|---|---|---|
-| 1 | [Bellanca T-250 Aries](candidates/bellanca-t250-aries.md) | 4-5 | 1,300 lb / 1,017 nm with 45 min / 181 KTAS at 75%, altitude not stated (AOPA measured 181 at 6,500 ft): **meets all three** | 185-197 / 1,300 / 906-919 nm: useful load 30% over the target; range 8-9% short at continuous power; 1,000 nm only at economy power, 154-161 KTAS, on or under the speed floor | TC A11SW current, held by Anderson Greenwood (a valve maker); stage 2 file pending | 1 NTSB event in about 50 years, no fatal; only 4 aircraft, so no rate | Its producer, Bellanca, went into receivership in 1980. Yes: nothing technical killed it |
+| 1 | [Bellanca T-250 Aries](candidates/bellanca-t250-aries.md) | 4-5 | 1,300 lb / 1,017 nm with 45 min / 181 KTAS at 75%, altitude not stated (AOPA measured 181 at 6,500 ft): **meets all three** | 185-197 / 1,300 / 906-919 nm: useful load 30% over the target; range 8-9% short at continuous power on 76 gal; 1,000 nm only at economy power, 154-161 KTAS, on or under the speed floor. On 95 gal and a good radiator duct: 1,000 nm with 45 min at 184-196 KTAS, 1,281-1,290 lb useful (AER-7433) | TC A11SW current, held by Anderson Greenwood (a valve maker); stage 2 first pass in `rights/bellanca-t-250-aries.md` | 1 NTSB event in about 50 years, no fatal; only 4 aircraft, so no rate | Its producer, Bellanca, went into receivership in 1980. Yes: nothing technical killed it |
 | 2 | [Prescott Pusher](candidates/prescott-pusher.md) | 4 (2+2) | 850 lb / 869 nm, reserve not stated / 165 KTAS at 7,500 ft: useful load 15% short, range 13% short. Measured: 739 lb weighed (26% short), 151 KTAS at 73% (altitude unpublished) | 184-207 / 610-842 / 648-705 nm on 56.5 gal at 2,400 lb (radiator in the nose, residual ballast): useful load 16-39% short, range 30-35% short. **Meets both targets only as a re-derivation** at 2,700 lb with 90 gal, useful load only at the light end of MANUFACTURING's structure estimate: 179-201 / 1,106 / 1,044-1,151 nm (heavy end: 811 lb, 19% short; AER-3902, AER-6766). The heavy end closes on the AM20T only at about 2,950-2,990 lb gross, which no structure or published figure supports, so it is no longer the lead (AER-6906) | Open: no rights holder found; the engineering archive survives at SDASM (SC.10269) | 4 NTSB events, 1 fatal (a Ford V-6 conversion); a door into the prop; a prop separation; pitch sensitivity and hard rotation | Handling reputation, a financing change, slow parts. Business causes yes; the handling traces to main wheels far behind the CG and a small tail, which balance alone does not fix |
 | 3 | [Wheeler Express](candidates/express-2000.md) | 4 | 1,045 lb / 1,401 nm (CAFE-computed) / no maker's speed; measured 169 KTAS at 6,190 ft, 901 lb weighed | 179-191 / 890 / 1,062-1,115 nm: range meets the target; useful load 110 lb (11%) short on the weighed aircraft | Orphaned: five owners, three bankruptcies; last holder (2007) untraced | 18 fatal, 30 killed, on about 100 registered; the NTSB named its poor yaw stability; stall in climbing right turns, including Grand Prairie (CEN21LA096) | Business execution (incomplete kits, churn) plus a public tail problem. Yes, with a re-derived tail at 2-4 kt cruise cost and complete kits |
 | 4 | [Lancair IV-P](candidates/lancair-iv-p.md) | 4 | 1,350 lb / 1,347 nm with 45 min / 287 KTAS at FL240: **meets all three** | 200-211 / 1,350 / 1,136-1,155 nm: **meets both targets** on factory empty weight | Open: chain of title (2023 sale scope not public, molds unlocated) | 88 events, 43 fatal, about 360 built; low-altitude stall-spin and engine failure followed by stall | Kits retired for newer models. The safety pattern is the real problem; the RDD LX7 re-wing shows it can be engineered out, at about 25 kt and $800k+ |
@@ -300,7 +315,8 @@ contributes to the idea ledger.
   laminar wing. Its weaknesses are that only four exist, so its clean record
   proves little, and that on standard fuel it is 8-9% short of the range
   target at continuous power, so over 1,000 nm it must slow to the speed floor
-  or carry more fuel (AER-3867 is sizing the tanks).
+  or carry more fuel. 95 gal closes it at continuous power with a 45 min
+  reserve, on a good radiator duct (AER-7433).
 - **Prescott Pusher, second (top tier, Bill's top interest).** As published it
   passes speed and misses useful load by 150 lb and range by about 130 nm; as
   measured it is weaker (739 lb on the one weighed aircraft; Kitplanes' 151 KTAS
@@ -356,7 +372,8 @@ stays above it because its engineering record survives and it has no known tail
 flaw. The one change in emphasis is the Aries: the table shows its range gap
 plainly, and its lead now depends on more tankage at an acceptable weight and
 cost. If AER-3867 finds that impractical, the Aries-Prescott order should be
-revisited.
+revisited. (AER-3867 and AER-7433 found it practical: 95 gal, +9.5-19 lb, with
+the radiator duct as a requirement.)
 
 ## The deep-dive axes: storage, home-shop construction, safety, ride
 

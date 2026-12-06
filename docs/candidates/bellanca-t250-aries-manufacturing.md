@@ -199,6 +199,18 @@ of take-off power, and 91.8-94.1 gal at full continuous (AER-3867), against 76 g
 - **What we can't see.** We don't know where the original tank bay ends or what
   sits outboard of it. Without a drawing, the 0.7-1.2 ft is an envelope, not a
   tank design.
+- **AERO's range closure (AER-7433, 2026-12-06).** With the cooling and
+  propeller bands applied, 90 gal makes 1,000 nm with no reserve at continuous
+  power in every corner but the worst (poor radiator duct and propeller
+  efficiency 0.75). For a 45 min reserve at full continuous power on a good
+  duct, it takes 94.2 gal on the 8,000 ft engine case, so AERO's closing
+  configuration is **95 gal usable**: +19 gal, about 1.0-1.25 ft more bay per
+  wing, 9.5-19 lb. 90 gal makes it with the reserve at 178-193 KTAS
+  (`docs/studies/aries/README.md`, section 6). AERO's question for this
+  plan: TCDS A11SW puts the tanks at +117, 26% of the 65 in chord, which is
+  forward of the centroid of the 15-60% spar box above (about +122 to +125).
+  The original tanks may reach forward of the front spar. If so, the volume
+  per foot is higher than 7.6-9.8 gal.
 
 **The tank route (AER-6945, 2026-11-29).** The Aries is the lead candidate
 (AER-6906), and its range target rests on these 90 gal. So the tank gets its own
