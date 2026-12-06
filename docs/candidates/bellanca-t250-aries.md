@@ -69,7 +69,7 @@ Anderson Greenwood took control of a struggling Bellanca to build the Aries at A
 
 ## Rights and provenance (known so far; research, not legal advice)
 
-TCDS A11SW (Current, Rev 2 1980): holder Anderson, Greenwood and Company, Houston, former holder Bellanca. The A-G valve business later passed via Keystone/Tyco/Pentair to Emerson (secondary sources, unverified), so the TC may sit dormant with a valve company. Owned by the stage 2 rights research (AER-3787).
+TCDS A11SW (Current, Rev 2 1980): holder Anderson, Greenwood and Company, Houston; "(Bellanca)" appears only in the heading. The A-G valve business later passed via Keystone/Tyco/Pentair to Emerson (secondary sources, unverified), so the TC may sit dormant with a valve company. Stage 2 file: [docs/rights/bellanca-t-250-aries.md](../rights/bellanca-t-250-aries.md) (Elon, AER-3805, first pass 2026-10-24).
 
 ## Safety record
 
@@ -186,7 +186,7 @@ Bill's ruling (2026-10-25): useful load and range are targets to report against,
 
 ### Rights and provenance (stage 2)
 
-Open question, with a current type certificate (stage 2 file pending: Elon, AER-3805). TCDS A11SW (Rev 2, 1 July 1980) is Current; its holder is still Anderson, Greenwood and Company, Houston, with Bellanca listed as former holder, and production certificate 1GL (Bellanca, Alexandria MN) covered serials 3 and up (FAA DRS, P). Unverified secondary company histories say the Anderson Greenwood valve business passed through Keystone, Tyco and Pentair to Emerson, so the TC may sit dormant with a valve company. Four aircraft are registered (the prototype and serials 0003-0005). Who holds the TC and drawings today, and whether they would sell, needs research and then an attorney; any approach is Bill's call.
+Open question, with a current type certificate. Stage 2 file: [docs/rights/bellanca-t-250-aries.md](../rights/bellanca-t-250-aries.md) (Elon, AER-3805, first pass 2026-10-24). TCDS A11SW (Rev 2, 1 July 1980) is Current; its holder is still Anderson, Greenwood and Company, Houston, with "(Bellanca)" only in the heading, and production certificate 1GL (Bellanca, Alexandria MN) covered serials 3 and up (FAA DRS, P). Unverified secondary company histories say the Anderson Greenwood valve business passed through Keystone, Tyco and Pentair to Emerson, so the TC may sit dormant with a valve company. Four aircraft are registered (the prototype and serials 0003-0005). Who holds the TC and drawings today, and whether they would sell, needs research and then an attorney; any approach is Bill's call.
 
 ### Safety record
 
@@ -198,7 +198,7 @@ Anderson Greenwood, a Houston valve maker, designed and certified it (about $1.2
 
 ### Not yet done
 
-- Rights: who holds TC A11SW and the drawings now (Elon, AER-3805; contact is Bill's call).
+- Rights: who holds TC A11SW and the drawings now. The first pass is [docs/rights/bellanca-t-250-aries.md](../rights/bellanca-t-250-aries.md) (Elon, AER-3805); contact is Bill's call.
 - Tail dimensions and a three-view: none are published; the tail here is sized by volume coefficient. Measuring one of the four aircraft would replace it.
 - A fuel flow at a known power, which no source publishes; it would replace our BSFC assumption in the range.
 - What a modern rebuild changes in mass, cost and build hours (MANUFACTURING, stage 4, AER-3784).
